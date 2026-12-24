@@ -12,7 +12,7 @@ $xml = createGpxXml($postData["data"]);
 
 
 // create temp file
-$userFileName = checkFilename($postData["userFileName"]);
+$userFileName = forceFileExtension(checkFilename($postData["userFileName"]), "gpx");
 $tmpDir = createTempDir();
 $tmpFile = $tmpDir . "/" . $userFileName;
 file_put_contents(TMP_DIR_BASE . $tmpFile, $xml);
@@ -45,9 +45,9 @@ function createGpxXml($data)
         for ($i = 0; $i < count($waypoints); $i++)
         {
             $xml .= '' .
-                '  <wpt lat="' . $waypoints[$i]["latitude"] . '" lon="' . $waypoints[$i]["longitude"] . '">' . "\n" .
-                '    <name>' . $waypoints[$i]["checkpoint"] . '</name>' . "\n" .
-                '    <type>' . getWpType($waypoints[$i]) . '</type>' . "\n" .
+                '  <wpt lat="' . (float)$waypoints[$i]["latitude"] . '" lon="' . (float)$waypoints[$i]["longitude"] . '">' . "\n" .
+                '    <name>' . xmlEscape($waypoints[$i]["checkpoint"]) . '</name>' . "\n" .
+                '    <type>' . xmlEscape(getWpType($waypoints[$i])) . '</type>' . "\n" .
                 '  </wpt>' . "\n";
         }
     }
@@ -58,13 +58,13 @@ function createGpxXml($data)
     {
         $xml .= '' .
             '  <rte>' . "\n" .
-            '    <name>' . $routeTitle . '</name>' . "\n";
+            '    <name>' . xmlEscape($routeTitle) . '</name>' . "\n";
 
         for ($i = 0; $i < count($waypoints); $i++)
         {
-            $xml .= '    <rtept lat="' . $waypoints[$i]["latitude"] . '" lon="' . $waypoints[$i]["longitude"] . '">' . "\n";
-            $xml .= '      <name>' . $waypoints[$i]["checkpoint"] . '</name>' . "\n";
-            $xml .= '      <type>' . getWpType($waypoints[$i]) . '</type>' . "\n";
+            $xml .= '    <rtept lat="' . (float)$waypoints[$i]["latitude"] . '" lon="' . (float)$waypoints[$i]["longitude"] . '">' . "\n";
+            $xml .= '      <name>' . xmlEscape($waypoints[$i]["checkpoint"]) . '</name>' . "\n";
+            $xml .= '      <type>' . xmlEscape(getWpType($waypoints[$i])) . '</type>' . "\n";
             $xml .= '    </rtept>' . "\n";
         }
 
@@ -77,15 +77,15 @@ function createGpxXml($data)
     {
         $xml .= '' .
             '  <trk>' . "\n" .
-            '    <name>' . $trackTitle . '</name>' . "\n" .
+            '    <name>' . xmlEscape($trackTitle) . '</name>' . "\n" .
             '    <trkseg>' . "\n";
 
         for ($i = 0; $i < count($trackpoints); $i++)
         {
             $unixTimeStamp = floor($trackpoints[$i]["timestamp"] / 1000); // convert from ms to s
             $xml .= '' .
-                '    <trkpt lat="' . $trackpoints[$i]["latitude"] . '" lon="' . $trackpoints[$i]["longitude"] . '">' .
-                '<ele>' . $trackpoints[$i]["altitude"] . '</ele>' .
+                '    <trkpt lat="' . (float)$trackpoints[$i]["latitude"] . '" lon="' . (float)$trackpoints[$i]["longitude"] . '">' .
+                '<ele>' . (float)$trackpoints[$i]["altitude"] . '</ele>' .
                 '<time>' . getIsoTimeString($unixTimeStamp) . '</time>' .
                 '</trkpt>' . "\n";
         }

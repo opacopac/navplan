@@ -541,7 +541,7 @@ $objPHPExcel->getActiveSheet()->getStyle("H27:L33")->applyFromArray($styleBorder
 
 
 // create temp file
-$userFileName = checkFilename($postData["userFileName"]);
+$userFileName = forceFileExtension(checkFilename($postData["userFileName"]), "xlsx");
 $tmpDir = createTempDir();
 $tmpFile = $tmpDir . "/" . $userFileName;
 

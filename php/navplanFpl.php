@@ -12,7 +12,7 @@ $xml = createFplXml($postData["data"]);
 
 
 // create temp file
-$userFileName = checkFilename($postData["userFileName"]);
+$userFileName = forceFileExtension(checkFilename($postData["userFileName"]), "fpl");
 $tmpDir = createTempDir();
 $tmpFile = $tmpDir . "/" . $userFileName;
 file_put_contents(TMP_DIR_BASE . $tmpFile, $xml);
@@ -47,10 +47,10 @@ function createFplXml($data)
         {
             $xml .= '' .
                 '    <waypoint>' . "\n" .
-                '      <identifier>' . getNormalizedName($waypoints[$i]["checkpoint"]) . '</identifier>' . "\n" .
-                '      <type>' . getWpType($waypoints[$i]) . '</type>' . "\n" .
-                '      <lat>' . $waypoints[$i]["latitude"] . '</lat>' . "\n" .
-                '      <lon>' . $waypoints[$i]["longitude"] . '</lon>' . "\n" .
+                '      <identifier>' . xmlEscape(getNormalizedName($waypoints[$i]["checkpoint"])) . '</identifier>' . "\n" .
+                '      <type>' . xmlEscape(getWpType($waypoints[$i])) . '</type>' . "\n" .
+                '      <lat>' . (float)$waypoints[$i]["latitude"] . '</lat>' . "\n" .
+                '      <lon>' . (float)$waypoints[$i]["longitude"] . '</lon>' . "\n" .
                 '    </waypoint>' . "\n";
         }
 
@@ -63,15 +63,15 @@ function createFplXml($data)
     {
         $xml .= '' .
             '  <route>' . "\n" .
-            '    <route-name>' . $routeTitle . '</route-name>' . "\n" .
+            '    <route-name>' . xmlEscape($routeTitle) . '</route-name>' . "\n" .
             '    <flight-plan-index>1</flight-plan-index>' . "\n"; // TODO: nötig?
 
         for ($i = 0; $i < count($waypoints); $i++)
         {
             $xml .= '' .
-                '    <route-point lat="' . $waypoints[$i]["latitude"] . '" lon="' . $waypoints[$i]["longitude"] . '">' . "\n" .
-                '      <waypoint-identifier>' . getNormalizedName($waypoints[$i]["checkpoint"]) . '</waypoint-identifier>' . "\n" .
-                '      <waypoint-type>' . getWpType($waypoints[$i]) . '</waypoint-type>' . "\n" .
+                '    <route-point lat="' . (float)$waypoints[$i]["latitude"] . '" lon="' . (float)$waypoints[$i]["longitude"] . '">' . "\n" .
+                '      <waypoint-identifier>' . xmlEscape(getNormalizedName($waypoints[$i]["checkpoint"])) . '</waypoint-identifier>' . "\n" .
+                '      <waypoint-type>' . xmlEscape(getWpType($waypoints[$i])) . '</waypoint-type>' . "\n" .
                 '    </route-point>' . "\n";
         }
 

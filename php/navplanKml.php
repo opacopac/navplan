@@ -12,7 +12,7 @@ $xml = createKmlXml($postData["data"]);
 
 
 // create temp file
-$userFileName = checkFilename($postData["userFileName"]);
+$userFileName = forceFileExtension(checkFilename($postData["userFileName"]), "kml");
 $tmpDir = createTempDir();
 $tmpFile = $tmpDir . "/" . $userFileName;
 file_put_contents(TMP_DIR_BASE . $tmpFile, $xml);
@@ -37,7 +37,7 @@ function createKmlXml($data)
         '<?xml version="1.0" encoding="UTF-8"?>' . "\n" .
         '<kml xmlns="http://www.opengis.net/kml/2.2" xmlns:gx="http://www.google.com/kml/ext/2.2" xmlns:kml="http://www.opengis.net/kml/2.2" xmlns:atom="http://www.w3.org/2005/Atom">' . "\n" .
         '	<Document>' . "\n" .
-        '		<name>' . $title . '</name>' . "\n" .
+        '		<name>' . xmlEscape($title) . '</name>' . "\n" .
         '		<Style id="wp_track_style">' . "\n" .
         '			<LineStyle>' . "\n" .
         '				<color>ffff00ff</color>' . "\n" .
@@ -73,7 +73,7 @@ function createKmlXml($data)
             '				<coordinates>' . "\n";
 
         for ($i = 0; $i < count($waypoints); $i++)
-            $xml .= $waypoints[$i]["longitude"] . "," . $waypoints[$i]["latitude"] . "," . $alt . " \n";
+            $xml .= (float)$waypoints[$i]["longitude"] . "," . (float)$waypoints[$i]["latitude"] . "," . $alt . " \n";
 
         $xml .= '' .
             '				</coordinates>' . "\n" .
@@ -96,7 +96,7 @@ function createKmlXml($data)
             '				<coordinates>' . "\n";
 
         for ($i = 0; $i < count($trackpoints); $i++)
-            $xml .= $trackpoints[$i]["longitude"] . "," . $trackpoints[$i]["latitude"] . "," . $trackpoints[$i]["altitude"] . " \n";
+            $xml .= (float)$trackpoints[$i]["longitude"] . "," . (float)$trackpoints[$i]["latitude"] . "," . (float)$trackpoints[$i]["altitude"] . " \n";
 
         $xml .= '' .
             '				</coordinates>' . "\n" .

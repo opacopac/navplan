@@ -183,6 +183,19 @@ function checkAlphaNumeric($string, $minlen, $maxlen)
 }
 
 
+function forceFileExtension($filename, $extension)
+{
+    // drop whatever extension the client sent, e.g. "x.html" -> "x.gpx"
+    return pathinfo($filename, PATHINFO_FILENAME) . "." . $extension;
+}
+
+
+function xmlEscape($value)
+{
+    return htmlspecialchars((string)$value, ENT_XML1 | ENT_QUOTES, 'UTF-8');
+}
+
+
 function checkFilename($string)
 {
     $pattern = '/^[a-zA-Z0-9]+[a-zA-Z0-9_\-]*\.[a-zA-Z0-9]+$/';
