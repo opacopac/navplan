@@ -449,7 +449,7 @@ foreach($ckpKeys as $key => $col)
     else
         $text = "";
 
-    $objPHPExcel->getActiveSheet()->setCellValue($col . "25", $text);
+    $objPHPExcel->getActiveSheet()->setCellValueExplicit($col . "25", (string)$text, DataType::TYPE_STRING);
 }
 
 // alternate eet-formulas
@@ -468,7 +468,7 @@ for ($i = 27; $i <= 33; $i++)
     $objPHPExcel->getActiveSheet()->getStyle("K" . $i)->applyFromArray($styleTextWps);
 
     if (count($commentLines) > $i - 27)
-        $objPHPExcel->getActiveSheet()->setCellValue("A" . $i, $commentLines[$i - 27]);
+        $objPHPExcel->getActiveSheet()->setCellValueExplicit("A" . $i, $commentLines[$i - 27], DataType::TYPE_STRING);
 }
 
 // comment grid
@@ -592,7 +592,7 @@ function getSpeedString()
     if (!isset($aircraft) || !isset($aircraft["speed"]) || $aircraft["speed"] <= 0)
         return "";
 
-    return $aircraft["speed"];
+    return (float)$aircraft["speed"];
 }
 
 
@@ -603,7 +603,7 @@ function getFuelConsumptionString()
     if (!isset($aircraft) || !isset($aircraft["consumption"]) || $aircraft["consumption"] <= 0)
         return "";
 
-    return $aircraft["consumption"];
+    return (float)$aircraft["consumption"];
 }
 
 
