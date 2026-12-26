@@ -12,7 +12,7 @@ $xml = createFplXml($postData["data"]);
 
 
 // create temp file
-$userFileName = checkFilename($postData["userFileName"]);
+$userFileName = forceFileExtension(checkFilename($postData["userFileName"]), "fpl");
 $tmpDir = createTempDir();
 $tmpFile = $tmpDir . "/" . $userFileName;
 file_put_contents(TMP_DIR_BASE . $tmpFile, $xml);
@@ -48,11 +48,11 @@ function createFplXml($data)
         foreach ($uniqueWaypoints as $wp) {
             $xml .= '' .
                 '    <waypoint>' . "\n" .
-                '      <identifier>' . getNormalizedName($wp) . '</identifier>' . "\n" .
-                '      <type>' . getWpType($wp) . '</type>' . "\n" .
-                '      <country-code>' . $countryCode . '</country-code>' . "\n" .
-                '      <lat>' . $wp["latitude"] . '</lat>' . "\n" .
-                '      <lon>' . $wp["longitude"] . '</lon>' . "\n" .
+                '      <identifier>' . xmlEscape(getNormalizedName($wp)) . '</identifier>' . "\n" .
+                '      <type>' . xmlEscape(getWpType($wp)) . '</type>' . "\n" .
+                '      <country-code>' . xmlEscape($countryCode) . '</country-code>' . "\n" .
+                '      <lat>' . (float)$wp["latitude"] . '</lat>' . "\n" .
+                '      <lon>' . (float)$wp["longitude"] . '</lon>' . "\n" .
                 '      <comment></comment>' . "\n" .
                 '    </waypoint>' . "\n";
         }
@@ -66,15 +66,15 @@ function createFplXml($data)
     {
         $xml .= '' .
             '  <route>' . "\n" .
-            '    <route-name>' . $routeTitle . '</route-name>' . "\n" .
+            '    <route-name>' . xmlEscape($routeTitle) . '</route-name>' . "\n" .
             '    <flight-plan-index>1</flight-plan-index>' . "\n"; // TODO: nötig?
 
         foreach ($waypoints as $wp) {
             $xml .= '' .
                 '    <route-point>' . "\n" .
-                '      <waypoint-identifier>' . getNormalizedName($wp) . '</waypoint-identifier>' . "\n" .
-                '      <waypoint-type>' . getWpType($wp) . '</waypoint-type>' . "\n" .
-                '      <waypoint-country-code>' . $countryCode . '</waypoint-country-code>' . "\n" .
+                '      <waypoint-identifier>' . xmlEscape(getNormalizedName($wp)) . '</waypoint-identifier>' . "\n" .
+                '      <waypoint-type>' . xmlEscape(getWpType($wp)) . '</waypoint-type>' . "\n" .
+                '      <waypoint-country-code>' . xmlEscape($countryCode) . '</waypoint-country-code>' . "\n" .
                 '    </route-point>' . "\n";
         }
 

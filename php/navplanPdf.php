@@ -213,7 +213,7 @@ $pdf->Cell($planWidth - $cmtColWidth, $rowHeight * $cmtNum, "", "LTRB");
 
 
 // create temp file
-$userFileName = checkFilename($postData["userFileName"]);
+$userFileName = forceFileExtension(checkFilename($postData["userFileName"]), "pdf");
 $tmpDir = createTempDir();
 $tmpFile = $tmpDir . "/" . $userFileName;
 

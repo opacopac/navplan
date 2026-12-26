@@ -183,6 +183,19 @@ function checkAlphaNumeric($string, $minlen, $maxlen)
 }
 
 
+function forceFileExtension($filename, $extension)
+{
+    // drop whatever extension the client sent, e.g. "x.html" -> "x.gpx"
+    return pathinfo($filename, PATHINFO_FILENAME) . "." . $extension;
+}
+
+
+function xmlEscape($value)
+{
+    return htmlspecialchars((string)$value, ENT_XML1 | ENT_QUOTES, 'UTF-8');
+}
+
+
 function checkFilename($string)
 {
     $pattern = '/^[a-zA-Z0-9]+[a-zA-Z0-9_\-]*\.[a-zA-Z0-9]+$/';
@@ -214,6 +227,15 @@ function checkToken($token)
         throw new Exception("token is null");
 
     return checkString($token, 1, 200);
+}
+
+
+function checkShareId($shareId)
+{
+    if (!is_string($shareId) || !preg_match('/^[a-z0-9]{10}$/D', $shareId))
+        throw new Exception("format error: invalid share id");
+
+    return $shareId;
 }
 
 
@@ -546,7 +568,7 @@ function createRandomString($len)
     $charArray = str_split($chars);
     for($i = 0; $i < $len; $i++)
 	{
-	    $randItem = array_rand($charArray);
+	    $randItem = random_int(0, count($charArray) - 1);
 	    $result .= "" . $charArray[$randItem];
     }
     return $result;
