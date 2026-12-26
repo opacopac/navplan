@@ -230,6 +230,15 @@ function checkToken($token)
 }
 
 
+function checkShareId($shareId)
+{
+    if (!is_string($shareId) || !preg_match('/^[a-z0-9]{10}$/D', $shareId))
+        throw new Exception("format error: invalid share id");
+
+    return $shareId;
+}
+
+
 function checkId($id)
 {
     if (!is_numeric($id))
@@ -559,7 +568,7 @@ function createRandomString($len)
     $charArray = str_split($chars);
     for($i = 0; $i < $len; $i++)
 	{
-	    $randItem = array_rand($charArray);
+	    $randItem = random_int(0, count($charArray) - 1);
 	    $result .= "" . $charArray[$randItem];
     }
     return $result;

@@ -11,7 +11,7 @@ switch ($_SERVER['REQUEST_METHOD'])
         if (isset($_GET["shareid"]))
         {
             readSharedNavplan(
-                checkString($_GET["shareid"], 10, 10)
+                checkShareId($_GET["shareid"])
             );
         }
         elseif (isset($_GET["id"]))
@@ -142,12 +142,21 @@ function readSharedNavplan($share_id)
 
     // get navplan details
     $query = "SELECT id, title, aircraft_speed, aircraft_consumption, extra_fuel, comments FROM navplan";
-    $query .= " WHERE share_id = '" . $share_id . "'";
+    $query .= " WHERE share_id = ?";
 
-    $result = $conn->query($query);
+    $stmt = $conn->prepare($query);
+    if ($stmt === FALSE)
+        die("error reading navplan");
+
+    $stmt->bind_param("s", $share_id);
+    if (!$stmt->execute())
+        die("error reading navplan");
+
+    $result = $stmt->get_result();
+    $stmt->close();
 
     if ($result === FALSE)
-        die("error reading navplan: " . $conn->error . " query:" . $query);
+        die("error reading navplan");
 
     if ($result->num_rows > 0)
     {
