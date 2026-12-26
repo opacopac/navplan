@@ -264,6 +264,10 @@ class TerrainHelper
 
     private function getLegAirspaces($pos1, $pos2): array
     {
+        // defense in depth: only numeric values may reach the SQL string
+        $pos1 = [(float) $pos1[0], (float) $pos1[1]];
+        $pos2 = [(float) $pos2[0], (float) $pos2[1]];
+
         $query = "SELECT * ";
         $query .= " FROM openaip_airspace2";
         $query .= " WHERE";
